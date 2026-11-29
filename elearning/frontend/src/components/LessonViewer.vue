@@ -26,20 +26,20 @@ const embed = computed(() => {
       v-if="lesson.type === 'video'"
       :src="lesson.content"
       controls
-      class="aspect-video w-full rounded-md bg-black"
+      class="aspect-video w-full rounded-xl bg-black"
     />
     <iframe
       v-else-if="lesson.type === 'pdf'"
       :src="lesson.content"
       title="เอกสารบทเรียน"
-      class="h-[70vh] w-full rounded-md border border-line bg-white"
+      class="h-[70vh] w-full rounded-xl border border-line bg-white"
     />
     <template v-else-if="lesson.type === 'link'">
       <iframe
         v-if="embed"
         :src="embed"
         title="วิดีโอบทเรียน"
-        class="aspect-video w-full rounded-md"
+        class="aspect-video w-full rounded-xl"
         allowfullscreen
       />
       <a

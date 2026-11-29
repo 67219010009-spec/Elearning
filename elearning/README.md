@@ -46,6 +46,13 @@ npm run dev         # http://localhost:5173
 
 ลองใช้งาน: ล็อกอินเป็น admin → ADMIN Dashboard → เปลี่ยนสิทธิ์บัญชีที่อนุมัติเป็นผู้สอน → ล็อกอินบัญชีผู้สอน → "จัดการคอร์ส" → สร้างคอร์สและเพิ่มบทเรียน → ล็อกเอาท์ → ล็อกอินเป็นนักเรียน → ลงทะเบียนเรียน
 
+## ธีมเว็บและกราฟสถิติ (Admin)
+
+- ธีม: เขียวไผ่เข้ม + ทอง + กระดาษครีม (กำหนดสีใน `frontend/tailwind.config.js`, คลาสกลางใน `src/style.css`)
+- โลโก้/พื้นหลัง: `src/assets/img/logo-brush-gold.png`, `wordmark-gold.png` (เวอร์ชันสีทองสำหรับพื้นเขียว), `bg-ink.webp` (ภาพหมึกแบบเบา), `public/favicon.png`
+- กราฟเป็น SVG/CSS เขียนเอง (`src/components/charts/`) จึง **ไม่ต้องติดตั้งไลบรารีเพิ่ม**
+- API ใหม่: `GET /api/admin/analytics?days=7|14|30|90` (เฉพาะ admin) คืนค่า `daily[]` (views, visitors, enrollments, signups ตามเวลา Asia/Bangkok) และ `courses[]` (students, views, completion%)
+
 ## เส้นทาง API
 
 | Method | Path | สิทธิ์ |

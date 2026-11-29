@@ -1,7 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import api, { errMsg } from '../api.js';
-import { spine } from '../spine.js';
+import CourseCard from '../components/CourseCard.vue';
+import Ornament from '../components/Ornament.vue';
+import Icon from '../components/Icon.vue';
 
 const courses = ref([]);
 const q = ref('');
@@ -26,31 +28,29 @@ onMounted(async () => {
 
 <template>
   <div>
-    <section class="mb-8">
-      <h1 class="text-3xl">เลือกคอร์สที่อยากเรียน</h1>
-      <input v-model="q" class="input mt-4 max-w-md" placeholder="ค้นหาชื่อคอร์สหรือคำอธิบาย" aria-label="ค้นหาคอร์ส" />
+    <section class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Course Library</p>
+        <h1 class="mt-1 text-3xl text-pine">เลือกคอร์สที่อยากเรียน</h1>
+      </div>
+      <p v-if="!loading && courses.length" class="text-sm text-mute">{{ courses.length }} คอร์สในห้องเรียน</p>
     </section>
+
+    <div class="relative mb-6 max-w-md">
+      <Icon name="search" :size="18" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-deep" />
+      <input v-model="q" class="input pl-11 shadow-card" placeholder="ค้นหาชื่อคอร์สหรือคำอธิบาย" aria-label="ค้นหาคอร์ส" />
+    </div>
+    <Ornament class="mb-7" />
 
     <p v-if="error" class="alert">{{ error }}</p>
     <p v-else-if="loading" class="text-mute">กำลังโหลดคอร์ส...</p>
-    <p v-else-if="!courses.length" class="text-mute">
+    <div v-else-if="!courses.length" class="rounded-2xl border border-dashed border-gold-deep/50 bg-cream/70 p-8 text-center text-mute">
       ยังไม่มีคอร์สในระบบ หากต้องการเป็นผู้สอน กรุณาติดต่อ ADMIN เพื่อขอรับสิทธิ์จัดการคอร์ส
-    </p>
-    <p v-else-if="!filtered.length" class="text-mute">ไม่พบคอร์สที่ตรงกับคำค้น ลองใช้คำอื่น</p>
+    </div>
+    <div v-else-if="!filtered.length" class="rounded-2xl border border-dashed border-gold-deep/50 bg-cream/70 p-8 text-center text-mute">ไม่พบคอร์สที่ตรงกับคำค้น ลองใช้คำอื่น</div>
 
-    <div v-else class="grid gap-4 sm:grid-cols-2">
-      <RouterLink
-        v-for="c in filtered"
-        :key="c.id"
-        :to="`/courses/${c.id}`"
-        class="block rounded-md border border-l-8 border-line bg-white p-4 hover:border-board"
-        :style="{ borderLeftColor: spine(c.id) }"
-      >
-        <h2 class="text-lg">{{ c.title }}</h2>
-        <p class="mt-1 text-sm text-mute">สอนโดย {{ c.instructor_name }}</p>
-        <p class="mt-2 line-clamp-2 text-sm">{{ c.description }}</p>
-        <p class="mt-3 text-sm text-mute">{{ c.lesson_count }} บทเรียน</p>
-      </RouterLink>
+    <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <CourseCard v-for="c in filtered" :key="c.id" :course="c" />
     </div>
   </div>
 </template>
